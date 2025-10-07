@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulsey — Conversational AI</title>
+  <meta name="description" content="Pulsey is an agile conversational AI that researches, writes, plans, and builds with tool use and retrieval." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial','Noto Sans', 'Apple Color Emoji','Segoe UI Emoji', 'Segoe UI Symbol'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    .gradient-text{background-image:linear-gradient(90deg,#818cf8,#f472b6,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .card{border:1px solid rgb(15 23 42 / .06);background:rgb(255 255 255 / .75);border-radius:1rem;padding:1rem}
+    .card .card-head{display:flex;align-items:center;gap:.5rem;font-weight:600;}
+    .card .card-head i{width:18px;height:18px;color:rgb(79 70 229)}
+    .card .card-copy{font-size:.95rem;color:rgb(100 116 139)}
+    .pill{margin-left:auto;font-size:.75rem;padding:.125rem .5rem;border-radius:9999px;border:1px solid rgb(15 23 42 / .08);color:rgb(100 116 139)}
+    .tag{font-size:.8rem;border:1px solid rgb(15 23 42 / .08);border-radius:9999px;padding:.25rem .5rem}
+    .price-card{border:1px solid rgb(15 23 42 / .06);background:rgb(255 255 255 / .75);border-radius:1rem;overflow:hidden}
+    .codeblock{border:1px solid rgb(15 23 42 / .08);border-radius:1rem;background:rgb(241 245 249 / .6);padding:1rem;overflow:auto}
+    .tab{font-size:.9rem;border:1px solid rgb(15 23 42 / .1);padding:.4rem .7rem;border-radius:.75rem}
+    .tab.active{background:rgb(15 23 42);color:white}
+    .chip{font-size:.85rem;border:1px solid rgb(15 23 42 / .1);padding:.3rem .6rem;border-radius:9999px}
+    .dark .card,.dark .price-card{background:rgb(30 41 59 / .7);border-color:rgb(255 255 255 / .1)}
+    .dark .card .card-copy{color:#cbd5e1}
+    .dark .codeblock{background:rgb(2 6 23 / .6);border-color:rgb(255 255 255 / .12);color:#e2e8f0}
+    .dark .tab{border-color:rgb(255 255 255 / .15)}
+    .dark .tab.active{background:white;color:rgb(2 6 23)}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans">
+  <!-- NAV -->
+  <header class="sticky top-0 z-30 border-b border-black/5 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-2xl bg-gradient-to-tr from-indigo-500 via-fuchsia-500 to-emerald-500 grid place-items-center shadow">
+          <i data-lucide="sparkles" class="text-white w-5 h-5"></i>
+        </div>
+        <span class="font-semibold text-lg">Pulsey</span>
+        <span class="hidden md:inline-flex text-xs px-2 py-1 rounded-full border border-slate-200/70 dark:border-white/10">Conversational AI</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#features" class="hover:text-indigo-500">Features</a>
+        <a href="#demo" class="hover:text-indigo-500">Live Demo</a>
+        <a href="#tech" class="hover:text-indigo-500">Tech Stack</a>
+        <a href="#api" class="hover:text-indigo-500">API</a>
+        <a href="#pricing" class="hover:text-indigo-500">Pricing</a>
+        <a href="#faq" class="hover:text-indigo-500">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="p-2 rounded-lg border border-slate-200/70 dark:border-white/10 hover:bg-slate-100/60 dark:hover:bg-white/10" aria-label="Toggle theme">
+          <i id="themeIcon" data-lucide="moon" class="w-5 h-5"></i>
+        </button>
+        <a href="#demo" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500">
+          <i data-lucide="rocket" class="w-4 h-4"></i> Get Started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 opacity-60">
+      <div class="absolute -top-24 -left-24 size-[400px] rounded-full blur-3xl bg-indigo-400/20"></div>
+      <div class="absolute -bottom-24 -right-24 size-[400px] rounded-full blur-3xl bg-emerald-400/20"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 pt-16 md:pt-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
+          Meet <span class="gradient-text">Pulsey</span>, your agile<br class="hidden md:block"> conversational partner.
+        </h1>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg md:text-xl">
+          Pulsey is a fast, grounded AI that chats, researches, writes, plans, and builds—
+          all with tool use, retrieval, and streaming clarity. No fluff.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#demo" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90">
+            <i data-lucide="play-circle" class="w-4 h-4"></i> Try the Demo
+          </a>
+          <a href="#api" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200/70 dark:border-white/10 hover:bg-slate-100/60 dark:hover:bg-white/10">
+            <i data-lucide="code-2" class="w-4 h-4"></i> View Docs
+          </a>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Tool calling
+          <span class="mx-2">•</span>
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Retrieval (RAG)
+          <span class="mx-2">•</span>
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Streaming responses
+        </div>
+      </div>
+
+      <!-- Chat Demo -->
+      <div class="relative">
+        <div class="absolute -inset-6 md:-inset-8 rounded-3xl blur-2xl bg-gradient-to-tr from-indigo-500/20 via-fuchsia-500/20 to-emerald-500/20"></div>
+        <div class="relative rounded-3xl border border-black/5 dark:border-white/10 shadow-xl bg-white/80 dark:bg-slate-800/70 p-4 md:p-6">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-semibold flex items-center gap-2 text-sm"><i data-lucide="bot" class="w-4 h-4"></i> Live Chat Demo</div>
+            <span class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-white/10 border border-black/5 dark:border-white/10">No backend required</span>
+          </div>
+          <div id="chatLog" class="h-[380px] md:h-[460px] overflow-y-auto space-y-3 pr-1">
+            <!-- Chat bubbles injected here -->
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <input id="chatInput" class="flex-1 px-3 py-2 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-slate-900/40" placeholder="Ask Pulsey anything…">
+            <button id="sendBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500">
+              <i data-lucide="play-circle" class="w-4 h-4"></i> Send
+            </button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2 text-sm">
+            <button class="chip">Summarize a trending topic</button>
+            <button class="chip">Data extraction</button>
+            <button class="chip">Tone shift</button>
+            <button class="chip">Plan something</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="max-w-7xl mx-auto px-6 pt-16 md:pt-24">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold">What Pulsey does</h2>
+      <p class="text-slate-600 dark:text-slate-300 mt-2">From quick answers to multi-step workflows—Pulsey keeps up.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="card"><div class="card-head"><i data-lucide="zap"></i><span>Fast &amp; witty</span></div><p class="card-copy">Crisp, on-topic answers with optional citations and reasoning traces.</p></div>
+      <div class="card"><div class="card-head"><i data-lucide="shield"></i><span>Grounded</span></div><p class="card-copy">Calls tools, searches, and your docs to keep outputs fresh and verifiable.</p></div>
+      <div class="card"><div class="card-head"><i data-lucide="message-square"></i><span>Conversational</span></div><p class="card-copy">Remembers context, adapts tone, and handles multi-step tasks.</p></div>
+      <div class="card"><div class="card-head"><i data-lucide="rocket"></i><span>Developer-ready</span></div><p class="card-copy">Simple SDKs, streaming APIs, and drop-in UI components.</p></div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech" class="max-w-7xl mx-auto px-6 pt-16 md:pt-24">
+    <div class="mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold">Under the hood</h2>
+      <p class="text-slate-600 dark:text-slate-300 mt-2">An opinionated, production-friendly stack you can swap or extend.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="card">
+        <div class="card-head"><i data-lucide="code-2"></i><span>Foundation</span><span class="pill">5</span></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="tag">TypeScript</span><span class="tag">React / Next.js</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Radix UI</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><i data-lucide="cpu"></i><span>Inference &amp; Tools</span><span class="pill">5</span></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="tag">LLM Orchestration</span><span class="tag">Tool Calling</span><span class="tag">Function Routing</span><span class="tag">RAG</span><span class="tag">Vector Search</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><i data-lucide="terminal-square"></i><span>Ops</span><span class="pill">5</span></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="tag">Node.js + Python</span><span class="tag">FastAPI</span><span class="tag">WebSockets</span><span class="tag">Postgres</span><span class="tag">Redis</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><i data-lucide="globe"></i><span>Platform</span><span class="pill">5</span></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Cloudflare</span><span class="tag">CDN Caching</span><span class="tag">Observability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API / SDK -->
+  <section id="api" class="max-w-7xl mx-auto px-6 pt-16 md:pt-24">
+    <div class="mb-8">
+      <h2 class="text-3xl md:text-4xl font-bold">API &amp; SDK</h2>
+      <p class="text-slate-600 dark:text-slate-300 mt-2">Stream responses, call tools, and retrieve context with a familiar interface.</p>
+    </div>
+    <div class="w-full">
+      <div class="flex gap-2 mb-3">
+        <button class="tab active" data-tab="js">JavaScript</button>
+        <button class="tab" data-tab="py">Python</button>
+        <button class="tab" data-tab="curl">cURL</button>
+      </div>
+      <div id="tab-js" class="codeblock">
+<pre><code>import &#123; Pulsey &#125; from "@pulsy/sdk";
+
+const client = new Pulsey(&#123; apiKey: process.env.PULSEY_API_KEY &#125;);
+
+const stream = await client.chat.stream(&#123;
+  messages: [
+    &#123; role: "system", content: "Be helpful and concise." &#125;,
+    &#123; role: "user", content: "Summarize the latest research on LLM tool use." &#125;,
+  ],
+  tools: ["web", "code", "retrieval"],
+&#125;);
+
+for await (const delta of stream) &#123;
+  process.stdout.write(delta);
+&#125;</code></pre>
+      </div>
+      <div id="tab-py" class="codeblock hidden">
+<pre><code>from pulsey import Client
+import os
+
+client = Client(api_key=os.environ["PULSEY_API_KEY"])
+
+for chunk in client.chat.stream(
+    messages=[
+        {"role": "user", "content": "Extract dates and amounts from the text and return CSV."}
+    ],
+    tools=["retrieval", "web"],
+):
+    print(chunk, end="")</code></pre>
+      </div>
+      <div id="tab-curl" class="codeblock hidden">
+<pre><code>curl https://api.pulsey.ai/v1/chat \
+ -H "Authorization: Bearer $PULSEY_API_KEY" \
+ -H "Content-Type: application/json" \
+ -N \
+ -d '{
+  "messages": [
+    {"role":"user","content":"Plan a 2-day strategy offsite."}
+  ],
+  "stream": true,
+  "tools": ["web", "calendar"]
+}'</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="max-w-7xl mx-auto px-6 pt-16 md:pt-24">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl md:text-4xl font-bold">Simple pricing</h2>
+      <p class="text-slate-600 dark:text-slate-300 mt-2">Start free. Scale as you grow.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="price-card">
+        <div class="most-pop hidden">Most popular</div>
+        <div class="p-6">
+          <div class="text-xl font-semibold">Starter</div>
+          <div class="text-3xl font-extrabold tracking-tight">$0<span class="text-base text-slate-500 dark:text-slate-400 font-normal">/mo</span></div>
+          <p class="text-slate-600 dark:text-slate-300">Play and prototype</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>100 chats/month</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Basic tool use</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Community support</li>
+          </ul>
+          <a href="#demo" class="mt-4 w-full inline-flex justify-center px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Get started</a>
+        </div>
+      </div>
+      <div class="price-card ring-2 ring-indigo-500 relative">
+        <div class="most-pop absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs bg-indigo-600 text-white shadow">Most popular</div>
+        <div class="p-6">
+          <div class="text-xl font-semibold">Pro</div>
+          <div class="text-3xl font-extrabold tracking-tight">$29<span class="text-base text-slate-500 dark:text-slate-400 font-normal">/mo</span></div>
+          <p class="text-slate-600 dark:text-slate-300">For builders</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Unlimited chats</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Advanced tools</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>API access</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Private projects</li>
+          </ul>
+          <a href="#demo" class="mt-4 w-full inline-flex justify-center px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500">Upgrade</a>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="most-pop hidden">Most popular</div>
+        <div class="p-6">
+          <div class="text-xl font-semibold">Enterprise</div>
+          <div class="text-3xl font-extrabold tracking-tight">Let's talk</div>
+          <p class="text-slate-600 dark:text-slate-300">For teams at scale</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>SAML/SSO</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Audit logs</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>On-prem options</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i>Dedicated support</li>
+          </ul>
+          <a href="#demo" class="mt-4 w-full inline-flex justify-center px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">Contact sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-24">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl md:text-4xl font-bold">FAQ</h2>
+      <p class="text-slate-600 dark:text-slate-300 mt-2">Answers to common questions.</p>
+    </div>
+    <div class="divide-y divide-black/5 dark:divide-white/10 rounded-xl border border-black/5 dark:border-white/10 overflow-hidden">
+      <details class="p-4 group open:bg-slate-50/60 dark:open:bg-white/5">
+        <summary class="cursor-pointer font-medium">What makes Pulsey different?</summary>
+        <div class="mt-2 text-slate-600 dark:text-slate-300">Pulsey combines speed, tool use, and retrieval with a conversational style that stays practical and verifiable.</div>
+      </details>
+      <details class="p-4 group open:bg-slate-50/60 dark:open:bg-white/5">
+        <summary class="cursor-pointer font-medium">Does the demo store my data?</summary>
+        <div class="mt-2 text-slate-600 dark:text-slate-300">The live demo on this page is local-only for illustration and does not send your text anywhere.</div>
+      </details>
+      <details class="p-4 group open:bg-slate-50/60 dark:open:bg-white/5">
+        <summary class="cursor-pointer font-medium">How do I integrate my data?</summary>
+        <div class="mt-2 text-slate-600 dark:text-slate-300">Use the retrieval tools to index content from docs, sites, or databases. Query-time citations keep answers grounded.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-black/5 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+        <span>© <span id="year"></span> Pulsey</span>
+        <span>•</span>
+        <a class="hover:text-indigo-500" href="#">Privacy</a>
+        <span>•</span>
+        <a class="hover:text-indigo-500" href="#">Terms</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-black/10 dark:border-white/10" href="#"><i data-lucide="github" class="w-4 h-4"></i>GitHub</a>
+        <a class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-black/10 dark:border-white/10" href="#"><i data-lucide="book-open-text" class="w-4 h-4"></i>Docs</a>
+        <a class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-500" href="#"><i data-lucide="chevron-right" class="w-4 h-4"></i>Launch App</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const setTheme = (dark) => {
+      document.documentElement.classList.toggle('dark', dark);
+      themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      lucide.createIcons();
+      localStorage.setItem('pulsey-theme', dark ? 'dark' : 'light');
+    };
+    const saved = localStorage.getItem('pulsey-theme');
+    setTheme(saved ? saved === 'dark' : prefersDark.matches);
+    themeBtn.addEventListener('click', () => setTheme(!document.documentElement.classList.contains('dark')));
+
+    // Chat demo
+    const chatLog = document.getElementById('chatLog');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const seedPrompts = {
+      'Summarize a trending topic': "Give me a sharp summary of the latest in generative AI research, with 3 key papers and why they matter.",
+      'Data extraction': "Extract a table of all dates and dollar amounts from this paragraph and return CSV.",
+      'Tone shift': "Rewrite this memo in a friendly but concise tone. Keep bullet points.",
+      'Plan something': "Plan a 3-day NYC food crawl with budgets, reservations, and subway routes."
+    };
+
+    const assistantPlan = (q) => [
+      "Here’s a crisp take on that: I pulled signal from noise, ranked the sources by recency and influence, then compressed the gist into three bullets you can skim in 10 seconds. Want the long-form too?",
+      "I can output JSON, CSV, or Markdown tables. Say the word and I’ll validate the schema against your downstream tool.",
+      "Also, I can call tools—think web search, RAG over your docs, or running a quick script—so the answers stay fresh and grounded."
+    ].join("\\n\\n");
+
+    const bubble = (role, text) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex ' + (role === 'user' ? 'justify-end' : 'justify-start');
+      const inner = document.createElement('div');
+      inner.className = 'max-w-[85%] md:max-w-[70%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm border ' + (role === 'user' ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white/80 dark:bg-slate-800/70 border-black/10 dark:border-white/10');
+      inner.textContent = text;
+      wrap.appendChild(inner);
+      chatLog.appendChild(wrap);
+      chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: 'smooth' });
+    };
+
+    bubble('assistant', "Hey, I’m Pulsey. Ask me anything—news, code, data wrangling, strategy. I’ll keep it fast and grounded.");
+
+    const typeStream = (full, onDelta, onDone) => {
+      let i = 0;
+      const id = setInterval(() => {
+        i += 1;
+        onDelta(full.slice(0, i));
+        if (i >= full.length) { clearInterval(id); onDone && onDone(); }
+      }, 10);
+    };
+
+    let streamingEl = null;
+
+    const send = (text) => {
+      const content = (text ?? chatInput.value).trim();
+      if (!content) return;
+      chatInput.value = '';
+      bubble('user', content);
+
+      const resp = assistantPlan(content);
+      const wrap = document.createElement('div');
+      wrap.className = 'flex justify-start';
+      const inner = document.createElement('div');
+      inner.className = 'max-w-[85%] md:max-w-[70%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm border bg-white/80 dark:bg-slate-800/70 border-black/10 dark:border-white/10';
+      inner.textContent = '';
+      wrap.appendChild(inner);
+      chatLog.appendChild(wrap);
+      chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: 'smooth' });
+      streamingEl = inner;
+
+      typeStream(resp, (partial) => {
+        streamingEl.textContent = partial;
+        chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: 'smooth' });
+      });
+    };
+
+    sendBtn.addEventListener('click', () => send());
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => send(seedPrompts[ch.textContent.trim()]));
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        ['js','py','curl'].forEach(name => {
+          document.getElementById('tab-' + name).classList.toggle('hidden', tab.dataset.tab !== name);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
